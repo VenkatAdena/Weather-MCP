@@ -1,0 +1,49 @@
+# Session Management Configuration
+# Controls session lifecycle, retry policies, and storage backend
+
+# Session timeout in seconds (default: 1 hour)
+session_timeout: 3600
+
+# Maximum number of retries for failed operations
+max_retries: 3
+
+# Checkpoint interval - create checkpoint after processing N items
+checkpoint_interval: 100
+
+# Storage backend: 'memory', 'file', or 'sqlite'
+storage_backend: 'sqlite'
+
+# SQLite database path (used when storage_backend is 'sqlite')
+sqlite_db_path: './data/sessions.db'
+
+# File storage directory (used when storage_backend is 'file')
+file_storage_path: './data/sessions'
+
+# Retry policy configuration
+retry_policy:
+  # Initial backoff in seconds
+  initial_backoff: 1
+  # Maximum backoff in seconds
+  max_backoff: 60
+  # Backoff multiplier for exponential backoff
+  backoff_multiplier: 2
+  # Jitter factor (0.0 to 1.0) to randomize backoff
+  jitter_factor: 0.1
+
+# Checkpoint expiration in seconds (how long to keep old checkpoints)
+checkpoint_retention: 86400  # 24 hours
+
+# Enable detailed logging for session operations
+enable_logging: true
+
+# Log level: 'DEBUG', 'INFO', 'WARNING', 'ERROR'
+log_level: 'INFO'
+
+# Maximum concurrent sessions
+max_concurrent_sessions: 100
+
+# Enable automatic cleanup of expired sessions
+auto_cleanup_enabled: true
+
+# Cleanup interval in seconds
+cleanup_interval: 300  # 5 minutes
