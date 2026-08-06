@@ -1,0 +1,41 @@
+name: Code Style Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+      - develop
+      - forge/add-pr-check-for-this-branch-1e6915e4
+  push:
+    branches:
+      - main
+      - master
+      - develop
+      - forge/add-pr-check-for-this-branch-1e6915e4
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    name: Lint with Ruff
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v2
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run Ruff linter
+        run: uv run ruff check .
+
+      - name: Run Ruff formatter check
+        run: uv run ruff format . --check
